@@ -11,7 +11,7 @@ set -euo pipefail
 # Each entry is a symlink into this repo, so a `git pull` is all that's needed
 # to keep installed skills up to date.
 
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(cd "$(dirname "$0")/.." && pwd -P)"
 DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 
 # Collect the repo's skills once, link into every destination. `deprecated/`
@@ -23,11 +23,13 @@ DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 # runs.
 names=()
 srcs=()
+# `find` runs from inside skills/ so the patterns stay relative: `-path` reads
+# its argument as a glob, and the checkout path may hold glob characters.
 while IFS= read -r -d '' skill_md; do
-  src="$(dirname "$skill_md")"
+  src="$REPO/skills/$(dirname "${skill_md#./}")"
   names+=("$(basename "$src")")
   srcs+=("$src")
-done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path "$REPO/skills/deprecated/*" -not -path "$REPO/skills/misc/*" -print0)
+done < <(cd "$REPO/skills" && find . -name SKILL.md -not -path '*/node_modules/*' -not -path './deprecated/*' -not -path './misc/*' -print0)
 
 for DEST in "${DESTS[@]}"; do
   # If $DEST is a symlink that resolves into this repo, we'd end up writing the
@@ -46,26 +48,26 @@ for DEST in "${DESTS[@]}"; do
 
   mkdir -p "$DEST"
 
-  # Remove links this script made earlier for skills that have since been
-  # renamed, removed, or moved to `misc/` or `deprecated/`: any symlink here
-  # that points into this repo's skills/ tree and is not in the current set.
+  # Remove stale links to skills that have since been renamed, removed, or
+  # moved to `misc/` or `deprecated/`. A link counts as stale only when it
+  # points at a skill folder of this repo (skills/<bucket>/<name>, however the
+  # repo path was spelt when the link was made) and that folder no longer
+  # holds a SKILL.md or sits in `misc/` or `deprecated/`. Links to a live skill
+  # under another name, links into a skill's sub-folders, and links elsewhere
+  # are left alone.
   for link in "$DEST"/*; do
     [ -L "$link" ] || continue
-    case "$(readlink "$link")" in
-      "$REPO/skills/"*) ;;
-      *) continue ;;
+    t="$(readlink "$link")"
+    case "$t" in /*) ;; *) t="$DEST/$t" ;; esac
+    bucket_dir="$(cd "$(dirname "$t")" 2>/dev/null && pwd -P)" || continue
+    [ "$(dirname "$bucket_dir")" = "$REPO/skills" ] || continue
+    skill_dir="$bucket_dir/$(basename "$t")"
+    case "$(basename "$bucket_dir")" in
+      misc|deprecated) ;;
+      *) [ -f "$skill_dir/SKILL.md" ] && continue ;;
     esac
-    keep=0
-    for i in "${!names[@]}"; do
-      if [ "$(basename "$link")" = "${names[$i]}" ] && [ "$(readlink "$link")" = "${srcs[$i]}" ]; then
-        keep=1
-        break
-      fi
-    done
-    if [ "$keep" -eq 0 ]; then
-      rm "$link"
-      echo "removed stale $(basename "$link") ($DEST)"
-    fi
+    rm "$link"
+    echo "removed stale $(basename "$link") ($DEST)"
   done
 
   for i in "${!names[@]}"; do
