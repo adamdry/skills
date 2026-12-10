@@ -75,7 +75,7 @@ Read each section the inventory and context call for, start to finish, before wr
 | Read | When |
 |---|---|
 | `references/1-prompt-anatomy-and-terms.md` §1.2.1 and §1.2.2, with Figure 1.4 | Always |
-| `references/7-benchmark-and-case-study.md` the opening of §6.2.3 and the first paragraph of §6.2.3.3, and only those: the last row covers the rest of §6.2.3 | Always: the test plan is built from them |
+| `references/7-benchmark-and-case-study.md` the opening of §6.2.3 and the first paragraph of §6.2.3.3, and only those: the §6.1 and §6.2.3 row covers the rest of §6.2.3 | Always: the test plan is built from them |
 | `references/1-prompt-anatomy-and-terms.md` Appendix A.2.4.1 | The scope is code, or the prompt is split into system, user and assistant messages |
 | `references/6-security-and-alignment.md` | Always |
 | `references/7-benchmark-and-case-study.md` §6.2.4 and §8 | Always |
