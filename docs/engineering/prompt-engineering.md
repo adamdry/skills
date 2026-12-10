@@ -25,7 +25,7 @@ That shapes what a finding looks like. Each one says where it applies, quotes th
 
 The paper says its stance "is primarily observational" and that techniques "may not transfer to other models, problems, or datasets". Its own experiments ran on gpt-3.5-turbo and GPT-4. So the skill treats every finding as something to test on your model, and every report ends with a test plan: a dataset, a way to extract the answer, a score, and a held-back set for the final check.
 
-It proposes the plan. It runs nothing unless you ask.
+It proposes the plan, and the plan says it has not been run. It runs nothing unless you ask.
 
 ## Common questions
 

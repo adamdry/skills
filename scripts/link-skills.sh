@@ -2,8 +2,7 @@
 set -euo pipefail
 
 # NOTE: This is a dev-only script, intended for use by maintainers of this repo.
-# It is not a supported installer. Modifications to it, or requests for
-# modifications, will not be approved.
+# It is not a supported installer, and it changes only to suit this repo.
 #
 # Links all skills in the repository into the local skill directories used by
 # each agent harness:
@@ -28,7 +27,7 @@ while IFS= read -r -d '' skill_md; do
   src="$(dirname "$skill_md")"
   names+=("$(basename "$src")")
   srcs+=("$src")
-done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -not -path '*/misc/*' -print0)
+done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path "$REPO/skills/deprecated/*" -not -path "$REPO/skills/misc/*" -print0)
 
 for DEST in "${DESTS[@]}"; do
   # If $DEST is a symlink that resolves into this repo, we'd end up writing the
@@ -46,6 +45,28 @@ for DEST in "${DESTS[@]}"; do
   fi
 
   mkdir -p "$DEST"
+
+  # Remove links this script made earlier for skills that have since been
+  # renamed, removed, or moved to `misc/` or `deprecated/`: any symlink here
+  # that points into this repo's skills/ tree and is not in the current set.
+  for link in "$DEST"/*; do
+    [ -L "$link" ] || continue
+    case "$(readlink "$link")" in
+      "$REPO/skills/"*) ;;
+      *) continue ;;
+    esac
+    keep=0
+    for i in "${!names[@]}"; do
+      if [ "$(basename "$link")" = "${names[$i]}" ] && [ "$(readlink "$link")" = "${srcs[$i]}" ]; then
+        keep=1
+        break
+      fi
+    done
+    if [ "$keep" -eq 0 ]; then
+      rm "$link"
+      echo "removed stale $(basename "$link") ($DEST)"
+    fi
+  done
 
   for i in "${!names[@]}"; do
     name="${names[$i]}"

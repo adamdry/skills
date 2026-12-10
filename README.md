@@ -39,7 +39,7 @@ To update, run `npx skills@latest update`, and re-run `add` to pick up new skill
 
 ### #1: The Agent Reviewed My Prompt From Memory
 
-> "We encourage the reader to avoid taking any claims at face value and to recognize that techniques may not transfer to other models, problems, or datasets."
+> "[W]e encourage the reader to avoid taking any claims at face value and to recognize that techniques may not transfer to other models, problems, or datasets."
 >
 > Schulhoff et al., [The Prompt Report](https://arxiv.org/abs/2406.06608)
 

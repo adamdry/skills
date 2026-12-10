@@ -7,7 +7,7 @@ description: Review or write LLM prompts from the text of The Prompt Report (Sch
 
 Review or write prompts from one source: *The Prompt Report: A Systematic Survey of Prompt Engineering Techniques* (Schulhoff et al., arXiv:2406.06608v6, 26 Feb 2025).
 
-`references/` holds the paper's own text, verbatim, one file per section. `paper/2406.06608v6.pdf` is the paper. This file holds the procedure and a map of where the paper covers each topic. It holds no prompting advice of its own, so the advice you give comes from the reference text you read, never from this file or from memory of the paper.
+`references/` holds extracts of the paper's own text, one file per section. `paper/2406.06608v6.pdf` is the paper. This file holds the procedure and a map of where the paper covers each topic. It holds no prompting advice of its own, so the advice you give comes from the reference text you read, never from this file or from memory of the paper.
 
 ## Ground rules
 
@@ -74,7 +74,9 @@ Read each section the inventory and context call for, start to finish, before wr
 
 | Read | When |
 |---|---|
-| `references/1-prompt-anatomy-and-terms.md` §1.2.1 | Always |
+| `references/1-prompt-anatomy-and-terms.md` §1.2.1 and §1.2.2, with Figure 1.4 | Always |
+| `references/7-benchmark-and-case-study.md` the opening of §6.2.3 and the first paragraph of §6.2.3.3 | Always: the test plan is built from them |
+| `references/1-prompt-anatomy-and-terms.md` Appendix A.2.4.1 | The scope is code, or the prompt is split into system, user and assistant messages |
 | `references/6-security-and-alignment.md` | Always |
 | `references/7-benchmark-and-case-study.md` §6.2.4 and §8 | Always |
 | `references/3-prompt-and-answer-engineering.md` §2.5 | Code or a fixed format consumes the output |
@@ -151,19 +153,19 @@ For a review:
 ## Revised prompt
 <the full text, ready to paste, for each prompt you propose changing>
 
-## Test plan
-<see below>
-
 ## Checked, nothing to report
 <lens rows with no finding, one line each>
 
 ## Not from the paper
 <optional: labelled points from outside the paper>
+
+## Test plan
+<see below>
 ```
 
-For a new prompt: the prompt or template in full, then the questions for the user (when facts are missing, each with the assumption the draft used), then a table of each design choice with its section and the reason it applies here, then the answer extraction, the test plan, and the assumptions.
+For a new prompt: the prompt or template in full, then the questions for the user (when facts are missing, each with the assumption the draft used), then a table of each design choice with its section and the reason it applies here, then the answer extraction, the assumptions, and last the test plan.
 
-Build the test plan from the paper's process: the loop in Figure 1.4 (run the template over a dataset, extract answers, score them, change the template), a held-back test set as in §6.2.3, and the case study's warning that scores "could change by as much as 0.04 upon subsequent runs, even with temperature and top p set to zero" (§6.2.3.3), which sets how big a difference has to be before it counts. Propose the plan. Run it only when the user asks.
+Build the test plan from the paper's process: the loop in Figure 1.4 (run the template over a dataset, extract answers, score them, change the template), a held-back test set as in §6.2.3, and the case study's warning that scores "could change by as much as 0.04 upon subsequent runs, even with temperature and top p set to zero" (§6.2.3.3), which sets how big a difference has to be before it counts. Propose the plan, and say in it that it has not been run. Run it only when the user asks.
 
 ## Attribution
 

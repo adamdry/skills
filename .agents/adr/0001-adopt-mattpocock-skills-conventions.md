@@ -17,7 +17,7 @@ The scripts and workflows are copied with small edits. `CREDITS.md` carries the 
 
 ## What differs
 
-- **Install routes.** That repo is listed in Claude Code's official marketplace. This one is not, so Claude Code installs from the repo's own marketplace. Only the Claude Code route and skills.sh are documented, because they are the only ones that have been run. See [install-block.md](../install-block.md).
+- **Install routes.** That repo is listed in Claude Code's official marketplace. This one is not, so Claude Code installs from the repo's own marketplace. Only the Claude Code route and skills.sh are documented. Neither has been run yet, because nothing can be installed before the first merge to `main`; both are to be run then, and this record updated. See [install-block.md](../install-block.md).
 - **Docs pages are read on GitHub.** There is no published site, so links are repo-relative and the page template drops the rules that exist for the upstream site.
 - **No router skill and no setup skill.** With one skill there is nothing to route between and nothing to configure. Add a router when the user-invoked skills are too many to remember.
 - **Evals live beside the skill.** `prompt-engineering` keeps test cases in its own `evals/` folder, in the layout `claude plugin eval` reads. Upstream has none. They are not run in CI, because each run is a billed model call.
